@@ -2,20 +2,21 @@ import { spawnSync } from "child_process"
 import path from "path"
 import { fileURLToPath } from "url"
 import { build } from "vite"
-import builder, { Platform } from "electron-builder"
+import builder from "electron-builder"
 
-const __dirname = fileURLToPath(new URL('.', import.meta.url))
+const __dirname = fileURLToPath(new URL(".", import.meta.url))
 const rootPath = path.join(__dirname, "..")
+const isWebOnly = Boolean(process.env.NETLIFY || process.env.BUILD_WEB_ONLY)
 
 const buildBundle = async () => {
     /**
-    * @type {import('electron-builder').Configuration}
-    * @see https://www.electron.build/configuration/configuration
-    */
+     * @type {import('electron-builder').Configuration}
+     * @see https://www.electron.build/configuration/configuration
+     */
     const options = {
         compression: "store",
         removePackageScripts: true,
-        
+
         appId: "mn.vrl.varnava",
         copyright: "Copyright © VERALOMNA",
 
@@ -27,7 +28,6 @@ const buildBundle = async () => {
 
         files: [
             "build/dist/**",
-           
             {
                 from: "scripts/app",
                 to: "."
@@ -45,13 +45,13 @@ const buildBundle = async () => {
         npmRebuild: false,
 
         win: {
-            target: ["nsis"],
+            target: ["nsis"]
         },
 
         mac: {
             target: ["dmg"],
             hardenedRuntime: true,
-            identity: null,
+            identity: null
         },
 
         nsis: {
@@ -69,8 +69,7 @@ const buildBundle = async () => {
             win: ["nsis"],
             config: options
         })
-    }
-    else {
+    } else {
         await builder.build({
             win: ["nsis"],
             config: options
@@ -83,11 +82,11 @@ const buildFrontend = async () => {
 
     await build({
         root: rootPath,
-        base: "./",
+        base: isWebOnly ? "/" : "./",
         configFile: path.join(rootPath, "vite.config.js"),
         mode: "production",
         build: {
-            outDir: "build/dist",
+            outDir: isWebOnly ? "dist" : "build/dist",
             reportCompressedSize: false
         },
         logLevel: "info"
@@ -107,5 +106,10 @@ const buildBackend = async () => {
 }
 
 await buildFrontend()
-await buildBackend()
-await buildBundle()
+
+if (!isWebOnly) {
+    await buildBackend()
+    await buildBundle()
+} else {
+    console.log("Skipping backend and Electron bundle for web build")
+}
