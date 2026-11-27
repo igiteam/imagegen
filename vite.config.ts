@@ -9,6 +9,11 @@ export default defineConfig(({ command, mode }) => {
   return {
     plugins: [vue()],
 
+    build: {
+      outDir: "dist",
+      emptyOutDir: true
+    },
+
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src")
