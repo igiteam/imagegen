@@ -1,8 +1,7 @@
-# Varnava
+# imagegen
 
-Varnava is a neural art management tool powered by Stable Diffusion. Varnava is heavily used by VERALOMNA artists to generate concept arts and textures for the games in the works. 
+Stable Diffusion to generate concept arts and textures for the games in the works. 
 
-> The purpose of Varnava is to provide self-contained self-contained environment which can be easy to install and update. 
 
 <br />
 <img src="https://user-images.githubusercontent.com/78038/221606253-c3ff360d-48ef-4a7e-951c-abe748daf170.png" width="530" />
