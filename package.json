@@ -1,7 +1,7 @@
 {
-  "name": "varnava",
+  "name": "imagegen",
   "description": "Varnava is an asset curation tool powered by Stable Diffusion.",
-  "author": "VERALOMNA",
+  "author": "imagegen",
   "private": true,
   "version": "1.0.4",
   "type": "module",
@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "node ./scripts/start-dev-server.js",
     "dev:app": "node ./scripts/start-dev-app.js",
-    "build": "node ./scripts/build-app.js"
+    "build": "node ./scripts/build-app.js",
+    "build:web": "vite build"
   },
   "dependencies": {
     "@heroicons/vue": "^2.0.13",
